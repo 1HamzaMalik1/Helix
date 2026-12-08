@@ -164,6 +164,7 @@ appads.in, 106246, RESELLER
 # Unity Ads direct record
 
 unity.com, 134892860, DIRECT, 96cabb5fbdde37a7
+undertone.com, 4325, RESELLER
 pubmatic.com, 159906, RESELLER, 5d62403b186f2ace
 triplelift.com, 8614, RESELLER, 6c33edb13117fd86
 bold-win.com, 1013, RESELLER, 71746737d0bab951
