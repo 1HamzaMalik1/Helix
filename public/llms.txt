@@ -20,6 +20,8 @@ Last reviewed: 2026-11-12
 ## Published work
 - [Google Play developer portfolio](https://play.google.com/store/apps/dev?id=6757601249402259430): Android games published by HelixCore Studio.
 - [Smash Fest](https://helixcorestudio.com/smash-fest): Studio-developed Android physics puzzle with limited-shot levels and destructible towers.
+- [Word Tiles! on Google Play](https://play.google.com/store/apps/details?id=com.helixcore.wordtiles): Published Android word puzzle with swipe-to-connect letter tiles and progressively harder boards.
+- [Playable ads portfolio](https://helixcorestudio.com/hamza-hakim#projects): WebGL ad example and other project work.
 - [Smash Fest on Google Play](https://play.google.com/store/apps/details?id=com.flow.cannonball.smash.carnival): Screenshots, release notes, and player reviews.
 
 ## Services
