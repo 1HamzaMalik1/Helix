@@ -19,6 +19,22 @@ const proofBySlug: Record<string, Proof> = {
       { label: "Playable ads for games", href: "/services/playable-ads-development" },
     ],
   },
+  "unity-game-development": {
+    heading: "Another Android release: Word Tiles!",
+    paragraphs: ["HelixCore Studio published Word Tiles!, a mobile word puzzle where players connect neighboring letters to solve a board. Its Google Play listing shows how the game teaches the core interaction and progresses through increasingly challenging puzzles."],
+    links: [
+      { label: "View Word Tiles! on Google Play", href: "https://play.google.com/store/apps/details?id=com.helixcore.wordtiles" },
+      { label: "See other games published by HelixCore Studio", href: "https://play.google.com/store/apps/dev?id=6757601249402259430" },
+    ],
+  },
+  "ai-agent-services": {
+    heading: "How we scope an AI agent pilot",
+    paragraphs: ["We start with one workflow and define what the agent can read, which tools it can use, and where a person needs to approve an action. The pilot uses sample inputs and expected outcomes so the team can evaluate the agent before connecting it to production systems."],
+    links: [
+      { label: "AI agent development guide for startups", href: "/blog/ai-agent-development-for-startups" },
+      { label: "Workflow automation with AI agents", href: "/blog/agentic-ai-workflow-automation-2026" },
+    ],
+  },
   "web-development": {
     heading: "Custom software development for web products",
     paragraphs: ["We build SaaS products, customer portals, and internal tools. A typical scope covers user roles, data models, API integrations, and deployment, with a working build to review at each milestone. For existing systems, we start by identifying which workflows and integrations need to carry over."],
@@ -39,7 +55,7 @@ const proofBySlug: Record<string, Proof> = {
   },
   "playable-ads-development": {
     heading: "HTML5 playable ads built around one gameplay hook",
-    paragraphs: ["Turn a core mechanic into an interactive ad a player can understand in seconds. We scope the first interaction, feedback, and call to action, then prepare the HTML5 build around each destination network's package, input, and load requirements.", "A video ad and a playable can test the same idea in different formats: one shows the mechanic, and the other lets a player try it. Compare creative variants using the install and engagement metrics your campaign already tracks."],
+    paragraphs: ["Turn a core mechanic into an interactive ad a player can understand in seconds. We scope the first interaction, feedback, and call to action, then prepare the HTML5 build around each destination network's package, input, and load requirements.", "A video ad and a playable can test the same idea in different formats: one shows the mechanic, and the other lets a player try it. Compare creative variants using the install and engagement metrics your campaign already tracks.", "Our portfolio includes an interactive WebGL ad that uses branching paths to give players a quick sample of the gameplay."],
     links: [
       { label: "See our playable ads portfolio", href: "/hamza-hakim#projects" },
       { label: "Read our playable ads development guide", href: "/blog/playable-ads-development-services" },
