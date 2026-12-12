@@ -24,11 +24,12 @@ export const metadata: Metadata = {
 };
 
 function inline(text: string): ReactNode {
-  if (text === "**[INSERT VERIFIED PRIVACY POLICY URL]**") return <Link href="/privacy-policy">Privacy Policy</Link>;
-  return text.split(/(\*\*.*?\*\*|https:\/\/\S+|official@helixcorestudio\.com)/g).map((part, index) => {
+  return text.split(/(\*\*.*?\*\*|https:\/\/\S+|View Privacy Policy|Privacy Policy|Google Play's refund process|official@helixcorestudio\.com)/g).map((part, index) => {
     if (part.startsWith("**")) return <strong key={index}>{part.slice(2, -2)}</strong>;
     if (part.startsWith("https://")) return <a key={index} href={part}>{part}</a>;
     if (part === "official@helixcorestudio.com") return <a key={index} href={`mailto:${part}`}>{part}</a>;
+    if (part === "Privacy Policy" || part === "View Privacy Policy") return <Link key={index} href="/privacy-policy">{part}</Link>;
+    if (part === "Google Play's refund process") return <a key={index} href="https://support.google.com/googleplay/answer/2479637">{part}</a>;
     return part;
   });
 }
@@ -42,7 +43,7 @@ export default function TermsAndConditionsPage() {
           <Link href="/" className={styles.back}><ArrowLeft size={16} aria-hidden="true" /> Back to home</Link>
           <p className={styles.eyebrow}>HelixCore Studio (Private) Limited</p>
           <h1>Terms of Service</h1>
-          <p className={styles.date}><CalendarDays size={17} aria-hidden="true" /> Last updated <time dateTime="2026-11-10">November 10, 2026</time></p>
+          <p className={styles.date}><CalendarDays size={17} aria-hidden="true" /> Last updated <time dateTime="2026-12-12">December 12, 2026</time></p>
         </div>
       </header>
       <div className={`${styles.container} ${styles.layout}`}>
