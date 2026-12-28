@@ -212,12 +212,12 @@ export type Testimonial = {
 
 export const testimonials: Testimonial[] = [
   {
-    name: "Verified client review",
+    name: "Johnny",
     rating: 5,
     comment: "Hamza delivered an amazing game prototype! He was super open to changes, and everything he touched exceeded expectations with high polish and impressive speed. Thanks for putting so much effort into it!",
   },
   {
-    name: "Verified client review",
+    name: "emanuelee00",
     rating: 5,
     comment: "Working with Hamza was a great experience. He is super professional, responsive, and easy to collaborate with throughout the whole process. We had several internal changes and revisions along the way, and he handled everything with patience, flexibility, and a great attitude. Would definitely work together again. 100% recommend.",
   },
