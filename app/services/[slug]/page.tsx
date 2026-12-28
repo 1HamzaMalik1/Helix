@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { LucideIcon } from "lucide-react";
 import {
@@ -27,6 +28,7 @@ import { openGraphShareImages, twitterSummaryLarge } from "@/lib/share-metadata"
 import { getServiceFaqs, ServiceDetailBody } from "@/components/services/detail/registry";
 import SmashFestCaseStudy from "@/components/services/detail/SmashFestCaseStudy";
 import ServiceProof, { getServiceProof } from "@/components/services/detail/ServiceProof";
+import UnityGameMedia from "@/components/services/detail/UnityGameMedia";
 
 const SERVICE_ICONS: Record<string, LucideIcon> = {
   Gamepad2,
@@ -98,9 +100,13 @@ export default async function ServicePage({ params }: ServicePageProps) {
   const faqs = getServiceFaqs(service.slug);
   const Icon = SERVICE_ICONS[service.icon];
   const proof = getServiceProof(service.slug);
+  const isUnity = slug === "unity-game-development";
   const heading = slug === "game-development" ? "Mobile & PC Game Development" :
-    slug === "unity-game-development" ? "Unity Development for 2D & 3D Games" :
+    isUnity ? "Unity Game Development for Mobile, PC & Web" :
     slug === "ai-agent-services" ? "Custom AI Agent Development" : service.title;
+  const heroDescription = isUnity
+    ? "Build a polished Unity game with a senior-led team that understands mechanics, performance, publishing, and growth creatives. Start with a focused playable build, then scale toward a launch-ready 2D or 3D game."
+    : service.longDescription;
 
   return (
     <>
@@ -169,7 +175,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
               <h1 id="service-hero-heading" className="mt-2 text-3xl font-bold tracking-tight md:text-4xl lg:text-[2.5rem] lg:leading-tight">
                 {heading}
               </h1>
-              <p className="mt-5 max-w-3xl text-sm leading-relaxed text-zinc-400 md:text-base">{service.longDescription}</p>
+              <p className="mt-5 max-w-3xl text-sm leading-relaxed text-zinc-400 md:text-base">{heroDescription}</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
                   href={companyInfo.calendlyUrl}
@@ -178,7 +184,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
                   className="inline-flex items-center gap-2 rounded-xl bg-[#F46530] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-[#F46530]/20 transition hover:bg-[#e85e2d]"
                 >
                   <Calendar className="h-4 w-4" aria-hidden />
-                  Book a strategy call
+                  {isUnity ? "Get a project plan" : "Book a strategy call"}
                 </a>
                 <Link
                   href="/#contact"
@@ -209,10 +215,27 @@ export default async function ServicePage({ params }: ServicePageProps) {
                 </div>
               </div>
             </div>
+            {isUnity ? (
+              <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-white/[0.06] shadow-2xl shadow-black/30 lg:w-[29%] lg:shrink-0">
+                <Image
+                  src="/hamza-hakim-Unity-game-developer-and-full-stack-ai-developer.png"
+                  alt="Unity game development work by HelixCore Studio"
+                  width={853}
+                  height={1280}
+                  priority
+                  className="h-full min-h-[300px] w-full object-cover object-top opacity-90"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/80 to-transparent px-5 pb-5 pt-16">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#F46530]">Unity production</p>
+                  <p className="mt-1 text-sm font-bold text-white">Prototype · production · launch</p>
+                </div>
+              </div>
+            ) : null}
           </div>
         </div>
       </section>
 
+      {isUnity && <UnityGameMedia />}
       {(slug === "unity-game-development" || slug === "game-development") && <SmashFestCaseStudy />}
       {proof && <ServiceProof proof={proof} />}
 
@@ -282,9 +305,9 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
       <div className="border-b border-zinc-200/80 bg-white py-16 md:py-20">
         <div className="container mx-auto max-w-6xl px-4 lg:px-8">
-          <div className="mx-auto mt-0 max-w-3xl rounded-3xl border border-[#F46530]/20 bg-[#F46530]/5 p-8 text-zinc-950 shadow-sm">
+          <div id="service-project-plan" className="mx-auto mt-0 max-w-3xl scroll-mt-24 rounded-3xl border border-[#F46530]/20 bg-[#F46530]/5 p-8 text-zinc-950 shadow-sm">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#F46530]">Ready to move forward?</p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight">Turn this service page into a scoped proposal</h2>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight">{isUnity ? "Get your Unity project plan" : "Turn this service into a scoped proposal"}</h2>
             <p className="mt-4 text-sm leading-relaxed text-zinc-700">
               Share your goals and we will help you turn this service into a practical plan with scope, timeline, and cost clarity.
             </p>
@@ -296,7 +319,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#F46530] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#e85e2d]"
               >
                 <Calendar className="h-4 w-4" aria-hidden />
-                Book a scope call
+                {isUnity ? "Get a project plan" : "Book a scope call"}
               </a>
               <Link
                 href="/#contact"

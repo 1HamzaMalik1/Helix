@@ -20,9 +20,11 @@ const proofBySlug: Record<string, Proof> = {
     ],
   },
   "unity-game-development": {
-    heading: "Another Android release: Word Tiles!",
-    paragraphs: ["HelixCore Studio published Word Tiles!, a mobile word puzzle where players connect neighboring letters to solve a board. Its Google Play listing shows how the game teaches the core interaction and progresses through increasingly challenging puzzles."],
+    heading: "Published Unity work, backed by real releases",
+    paragraphs: ["HelixCore Studio builds and publishes its own Unity games, including Smash Fest and Word Tiles!. That means your project benefits from practical experience across gameplay systems, progression, monetization, analytics, store requirements, and post-launch iteration—not only a prototype handoff."],
     links: [
+      { label: "Watch our Unity game trailers", href: "#unity-work-heading" },
+      { label: "Explore Smash Fest on Google Play", href: "/smash-fest" },
       { label: "View Word Tiles! on Google Play", href: "https://play.google.com/store/apps/details?id=com.helixcore.wordtiles" },
       { label: "See other games published by HelixCore Studio", href: "https://play.google.com/store/apps/dev?id=6757601249402259430" },
     ],

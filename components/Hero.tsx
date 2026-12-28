@@ -108,15 +108,15 @@ export default function Hero() {
 
             <h1 className="max-w-[18ch] text-4xl font-bold leading-snug tracking-tight text-white sm:max-w-none sm:text-5xl lg:text-[3.35rem] xl:text-6xl">
               <span className="inline-block w-full max-w-full bg-gradient-to-br from-white via-white to-zinc-400 bg-clip-text pb-[0.18em] text-transparent [-webkit-text-fill-color:transparent] [-webkit-background-clip:text]">
-              Games, trailers, and interactive products
+              Unity games and game creatives
               </span>
               <span className="mt-1.5 block text-white/95">
-                built to <span className="text-[#F46530]">ship.</span>
+                built to <span className="text-[#F46530]">convert.</span>
               </span>
             </h1>
 
             <p className="mt-6 max-w-lg text-base leading-relaxed text-zinc-400 sm:text-lg">
-              Senior-led delivery for founders and studios — Unity games, game trailers, playable ads, and polished digital products built to ship.
+              HelixCore Studio helps founders and publishers build Unity games, gameplay trailers, playable ads, and store creatives that are ready for launch and growth.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -125,14 +125,14 @@ export default function Hero() {
                 onClick={scrollToContact}
                 className="group inline-flex items-center justify-center gap-2 rounded-xl bg-[#F46530] px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-black/25 transition hover:bg-[#e85e2d]"
               >
-                Let&apos;s talk
+                Get a project plan
                 <ChevronRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden />
               </button>
               <Link
-                href="/services"
+                href="#work"
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-transparent px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:border-white/40 hover:bg-white/[0.06]"
               >
-                Explore services
+                See published work
                 <ArrowUpRight className="h-4 w-4 opacity-80" aria-hidden />
               </Link>
               <a
@@ -152,6 +152,17 @@ export default function Hero() {
               <span className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-zinc-300">
                 NDA available
               </span>
+              <span className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-zinc-300">
+                Published on Google Play
+              </span>
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-zinc-400">
+              <span><strong className="text-white">150+</strong> projects delivered</span>
+              <span className="hidden text-[#F46530] sm:inline" aria-hidden>•</span>
+              <span><strong className="text-white">5+</strong> years building products</span>
+              <span className="hidden text-[#F46530] sm:inline" aria-hidden>•</span>
+              <span><strong className="text-white">24–48h</strong> project-plan response</span>
             </div>
           </div>
 

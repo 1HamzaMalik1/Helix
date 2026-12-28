@@ -87,9 +87,9 @@ export const services: Service[] = [
     icon: "Gamepad2",
     features: ["2D/3D Game Dev", "Multiplayer Games", "Cross-Platform", "Steam Integration"],
     longDescription: "We build production-ready Unity games for startups, agencies, and game studios. From rapid prototyping to launch-ready builds, our team handles gameplay programming, optimization, and platform-specific publishing so your product reaches players faster.",
-    seoTitle: "Unity Game Development Services | HelixCore Studio",
+    seoTitle: "Unity Game Development Company for Mobile & PC | HelixCore Studio",
     seoDescription:
-      "Build and launch 2D and 3D Unity games with HelixCore Studio. Experienced developers for mobile games, gameplay systems, optimization and publishing.",
+      "Unity game development company for mobile, PC, and WebGL. HelixCore Studio builds 2D and 3D games, prototypes, multiplayer systems, optimization, publishing, and growth creatives.",
     relatedSlugs: ["game-development", "playable-ads-development", "video-ads-development", "mobile-console-porting"],
   },
   {
@@ -396,9 +396,9 @@ export const homePageStats = [
 ] as const;
 
 export const seoContent = {
-  title: "Unity Games, Trailers & Playable Ads | HelixCore Studio",
+  title: "Unity Game Development, Trailers & Playable Ads | HelixCore Studio",
   description:
-    "HelixCore Studio builds Unity games, gameplay trailers, playable ads, and digital products for game studios, publishers, and founders worldwide.",
+    "HelixCore Studio is a Unity game development company building mobile and PC games, gameplay trailers, playable ads, and store creatives for studios, publishers, and founders worldwide.",
   keywords:
     "HelixCore Studio, AI development partner, Unity game development, Next.js development partner, remote software partner, USA software development, Canada software development, AI automation, playable ads, ecommerce development, trusted web agency",
 };

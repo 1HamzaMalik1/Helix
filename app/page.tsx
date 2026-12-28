@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import Hero from "@/components/Hero";
 import HomeServicesOverview from "@/components/home/HomeServicesOverview";
+import HomeConversionBand from "@/components/home/HomeConversionBand";
 import TrustProofSection from "@/components/home/TrustProofSection";
 import StudioProfiles from "@/components/home/StudioProfiles";
 import GameShowcaseSection from "@/components/home/GameShowcaseSection";
@@ -63,6 +64,7 @@ export default function HomePage() {
     <>
       <PageJsonLd id="jsonld-home" graph={homePageJsonLdGraph()} />
       <Hero />
+      <HomeConversionBand />
       <StudioProfiles />
       <GameShowcaseSection />
       <TrustProofSection />
