@@ -341,9 +341,9 @@ export const homePageStats = [
 ] as const;
 
 export const seoContent = {
-  title: "Unity Game Development & Playable Ads | HelixCore",
+  title: "Unity Games, Trailers & Playable Ads | HelixCore Studio",
   description:
-    "HelixCore Studio builds Unity games, custom software, Shopify storefronts, and playable and video ad creatives for game studios and product teams.",
+    "HelixCore Studio builds Unity games, gameplay trailers, playable ads, and digital products for game studios, publishers, and founders worldwide.",
   keywords:
     "HelixCore Studio, AI development partner, Unity game development, Next.js development partner, remote software partner, USA software development, Canada software development, AI automation, playable ads, ecommerce development, trusted web agency",
 };

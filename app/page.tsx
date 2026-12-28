@@ -4,6 +4,7 @@ import Hero from "@/components/Hero";
 import HomeServicesOverview from "@/components/home/HomeServicesOverview";
 import TrustProofSection from "@/components/home/TrustProofSection";
 import StudioProfiles from "@/components/home/StudioProfiles";
+import GameShowcaseSection from "@/components/home/GameShowcaseSection";
 import { PageJsonLd } from "@/components/seo/PageJsonLd";
 import { homePageJsonLdGraph } from "@/lib/page-jsonld";
 import { companyInfo, seoContent, siteUrl } from "@/lib/constants";
@@ -61,6 +62,7 @@ export default function HomePage() {
       <PageJsonLd id="jsonld-home" graph={homePageJsonLdGraph()} />
       <Hero />
       <StudioProfiles />
+      <GameShowcaseSection />
       <TrustProofSection />
       <HomeServicesOverview />
       <Process />

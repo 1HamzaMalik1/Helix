@@ -75,6 +75,14 @@ export default function Navbar() {
           </Link>
 
           <div className="hidden items-center gap-1 lg:flex">
+            <Link
+              href="/games"
+              className={`rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${
+                pathname === '/' ? 'text-[#2A2E30] hover:bg-black/[0.04]' : 'text-[#2A2E30] hover:bg-black/[0.04]'
+              }`}
+            >
+              Work
+            </Link>
             <div
               className="relative"
               onMouseEnter={() => {

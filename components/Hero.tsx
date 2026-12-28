@@ -2,53 +2,18 @@
 
 import { useEffect, useState, useRef, useCallback } from 'react';
 import Link from 'next/link';
-import { ChevronRight, Sparkles, Code2, Zap, ArrowUpRight } from 'lucide-react';
+import { ChevronRight, Sparkles, ArrowUpRight, Play, X } from 'lucide-react';
 import { companyInfo } from '@/lib/constants';
-
-const unityCode = [
-  'using UnityEngine;',
-  '',
-  'public class GameController : MonoBehaviour',
-  '{',
-  '    void Start()',
-  '    {',
-  '        Debug.Log("Game Initialized");',
-  '    }',
-  '',
-  '    void Update()',
-  '    {',
-  '        transform.Rotate(Vector3.up * Time.deltaTime * 30f);',
-  '    }',
-  '}',
-];
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const [mounted, setMounted] = useState(false);
-  const [visibleLines, setVisibleLines] = useState(0);
   const [pointer, setPointer] = useState({ x: 0.5, y: 0.5 });
-  const [codeDone, setCodeDone] = useState(false);
+  const [trailerPlaying, setTrailerPlaying] = useState(false);
 
   useEffect(() => {
     setMounted(true);
   }, []);
-
-  useEffect(() => {
-    if (!mounted) return;
-    setVisibleLines(0);
-    setCodeDone(false);
-    const interval = setInterval(() => {
-      setVisibleLines((prev) => {
-        if (prev >= unityCode.length) {
-          clearInterval(interval);
-          setCodeDone(true);
-          return prev;
-        }
-        return prev + 1;
-      });
-    }, 240);
-    return () => clearInterval(interval);
-  }, [mounted]);
 
   const onPointerMove = useCallback((e: React.MouseEvent<HTMLElement>) => {
     const el = sectionRef.current;
@@ -143,7 +108,7 @@ export default function Hero() {
 
             <h1 className="max-w-[18ch] text-4xl font-bold leading-snug tracking-tight text-white sm:max-w-none sm:text-5xl lg:text-[3.35rem] xl:text-6xl">
               <span className="inline-block w-full max-w-full bg-gradient-to-br from-white via-white to-zinc-400 bg-clip-text pb-[0.18em] text-transparent [-webkit-text-fill-color:transparent] [-webkit-background-clip:text]">
-                AI, games, and web products
+              Games, trailers, and interactive products
               </span>
               <span className="mt-1.5 block text-white/95">
                 built to <span className="text-[#F46530]">ship.</span>
@@ -151,7 +116,7 @@ export default function Hero() {
             </h1>
 
             <p className="mt-6 max-w-lg text-base leading-relaxed text-zinc-400 sm:text-lg">
-              Senior-led delivery for founders and studios — Unity games, AI workflows, and web platforms with clear scope and direct communication.
+              Senior-led delivery for founders and studios — Unity games, game trailers, playable ads, and polished digital products built to ship.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -190,96 +155,44 @@ export default function Hero() {
             </div>
           </div>
 
-          <div
-            className={`relative transition-all delay-200 duration-1000 ${
-              mounted ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
-            }`}
-          >
-            <div
-              className={`absolute -inset-3 rounded-3xl bg-gradient-to-br from-white/[0.06] via-transparent to-zinc-800/20 blur-2xl transition-opacity duration-1000 ${
-                codeDone ? 'opacity-90' : 'opacity-50'
-              }`}
-              aria-hidden
-            />
-            <div className="relative">
-              <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0a0c12] shadow-2xl shadow-black/60 ring-1 ring-white/[0.06]">
-                <div className="flex items-center justify-between gap-3 border-b border-white/[0.08] bg-black/30 px-4 py-3">
-                  <div className="flex items-center gap-3">
-                    <span className="flex gap-1.5">
-                      <span className="h-2.5 w-2.5 rounded-full bg-red-500/80" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/80" />
-                    </span>
-                    <span className="rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-400">
-                      Unity C#
-                    </span>
-                    <span className="text-xs text-zinc-500">GameController.cs</span>
-                  </div>
-                  <span className="hidden text-[10px] font-mono text-zinc-600 sm:inline">Live preview</span>
+          <div className={`relative transition-all delay-200 duration-1000 ${mounted ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
+            <div className="absolute -inset-4 rounded-[2rem] bg-[#F46530]/10 blur-3xl" aria-hidden />
+            <div className="relative overflow-hidden rounded-[1.75rem] border border-white/15 bg-zinc-950 shadow-2xl shadow-black/60 ring-1 ring-white/[0.06]">
+              <div className="flex items-center justify-between border-b border-white/10 bg-black/30 px-5 py-4">
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#F46530]">Featured gameplay</p>
+                  <p className="mt-1 text-sm font-semibold text-white">Sled Surfer · Official trailer</p>
                 </div>
-                <div className="relative min-h-[300px] overflow-hidden p-5 font-mono text-[13px] leading-relaxed text-zinc-200 sm:min-h-[320px] sm:p-6 sm:text-sm">
-                  <div
-                    className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-b from-transparent via-white/[0.08] to-transparent opacity-35 animate-scan"
-                    aria-hidden
-                  />
-                  {unityCode.slice(0, visibleLines).map((line, index) => (
-                    <div
-                      key={index}
-                      className={`relative z-10 flex gap-3 ${index === visibleLines - 1 ? '-mx-1 rounded bg-white/[0.06] px-1' : ''}`}
-                    >
-                      <span className="w-7 shrink-0 select-none text-right text-zinc-600 tabular-nums">{index + 1}</span>
-                      <span className="min-w-0 break-all">
-                        {highlightCSharp(line)}
-                        {index === visibleLines - 1 && visibleLines < unityCode.length && (
-                          <span className="ml-0.5 inline-block h-4 w-0.5 animate-pulse bg-[#F46530]" />
-                        )}
-                      </span>
-                    </div>
-                  ))}
-                  <div
-                    className="pointer-events-none absolute inset-0 z-[5] bg-gradient-to-b from-transparent via-transparent to-[#0a0c12]"
-                    aria-hidden
-                  />
-                </div>
+                <span className="rounded-full border border-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400">Watch now</span>
               </div>
-              <div className="absolute -right-2 -top-2 flex h-14 w-14 items-center justify-center rounded-xl border border-white/15 bg-zinc-950 text-white shadow-xl ring-2 ring-[#030305]">
-                <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-[#F46530]" aria-hidden />
-                <Zap className="relative h-6 w-6 text-zinc-100" aria-hidden />
-              </div>
-              <div className="absolute -bottom-2 -left-2 flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-zinc-900 text-white shadow-xl ring-2 ring-[#030305]">
-                <Code2 className="h-5 w-5" aria-hidden />
+              <div className="relative aspect-video overflow-hidden">
+                {trailerPlaying ? (
+                  <iframe
+                    className="h-full w-full"
+                    src="https://www.youtube-nocookie.com/embed/bEjo8mNlmZI?autoplay=1&rel=0&modestbranding=1"
+                    title="Sled Surfer official trailer"
+                    allow="autoplay; encrypted-media; picture-in-picture"
+                    allowFullScreen
+                  />
+                ) : (
+                  <button type="button" onClick={() => setTrailerPlaying(true)} className="absolute inset-0 block w-full text-left" aria-label="Play Sled Surfer official trailer">
+                    <img src="/sled-surfer-landscape.png" alt="Sled Surfer gameplay trailer" className="h-full w-full object-cover transition duration-700 hover:scale-105" />
+                    <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-black/10" />
+                    <span className="absolute inset-0 flex items-center justify-center">
+                      <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#F46530] text-white shadow-xl shadow-black/30 transition hover:scale-110 hover:bg-white hover:text-[#F46530]"><Play className="ml-1 h-6 w-6 fill-current" aria-hidden /></span>
+                    </span>
+                    <span className="absolute bottom-5 left-5 text-sm font-semibold text-white">See the latest HelixCore game in action</span>
+                  </button>
+                )}
+                {trailerPlaying && <button type="button" onClick={() => setTrailerPlaying(false)} className="absolute right-3 top-3 rounded-full border border-white/20 bg-black/60 p-2 text-white" aria-label="Close trailer"><X className="h-4 w-4" aria-hidden /></button>}
               </div>
             </div>
-            <p className="mt-4 text-center text-xs text-zinc-500">
-              Representative snippet — your architecture, your conventions.
-            </p>
+            <p className="mt-4 text-center text-xs text-zinc-500">Gameplay, creative direction, and launch-ready presentation in one studio.</p>
           </div>
         </div>
       </div>
 
       <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
     </section>
-  );
-}
-
-function highlightCSharp(line: string) {
-  const parts = line
-    .replace(/using/g, '§using§')
-    .replace(/public|class|void/g, '§$&§')
-    .replace(/MonoBehaviour/g, '¤MonoBehaviour¤')
-    .replace(/Debug\.Log/g, '¤Debug.Log¤')
-    .replace(/Start|Update/g, '¤$&¤')
-    .replace(/"(.*?)"/g, '¢"$1"¢')
-    .split(/(§.*?§|¤.*?¤|¢.*?¢)/g);
-
-  return (
-    <>
-      {parts.map((part, i) => {
-        if (part.startsWith('§')) return <span key={i} className="text-sky-400">{part.slice(1, -1)}</span>;
-        if (part.startsWith('¤')) return <span key={i} className="text-emerald-400">{part.slice(1, -1)}</span>;
-        if (part.startsWith('¢')) return <span key={i} className="text-amber-300">{part.slice(1, -1)}</span>;
-        return <span key={i}>{part}</span>;
-      })}
-    </>
   );
 }

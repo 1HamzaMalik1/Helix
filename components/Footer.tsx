@@ -111,6 +111,11 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/games" className="transition hover:text-white">
+                    Games &amp; trailers
+                  </Link>
+                </li>
+                <li>
                   <Link href="/smash-fest" className="transition hover:text-white">
                     Smash Fest
                   </Link>
