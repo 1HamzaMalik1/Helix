@@ -79,9 +79,11 @@ export default function Testimonials() {
                     />
                   ))}
                 </div>
-                <span className="rounded-full border border-white/10 bg-black/30 px-3 py-1 text-xs font-medium text-zinc-400">
-                  {featuredReview.date}
-                </span>
+                {featuredReview.date && (
+                  <span className="rounded-full border border-white/10 bg-black/30 px-3 py-1 text-xs font-medium text-zinc-400">
+                    {featuredReview.date}
+                  </span>
+                )}
               </div>
 
               <blockquote className="flex-1 border-l-2 border-[#F46530]/60 pl-5 text-lg font-medium leading-relaxed text-zinc-100 md:text-xl">
@@ -94,20 +96,24 @@ export default function Testimonials() {
                 </div>
                 <div>
                   <cite className="not-italic text-sm font-semibold text-white">{featuredReview.name}</cite>
-                  <div className="mt-1 flex items-center gap-2">
-                    <Image
-                      src={flagSrc(featuredReview.countryCode)}
-                      alt=""
-                      width={20}
-                      height={14}
-                      className="h-3.5 w-5 rounded-sm object-cover ring-1 ring-white/20"
-                      unoptimized
-                      onError={(e) => {
-                        e.currentTarget.style.display = 'none';
-                      }}
-                    />
-                    <span className="text-xs text-zinc-500">{featuredReview.country}</span>
-                  </div>
+                  {(featuredReview.country || featuredReview.countryCode) && (
+                    <div className="mt-1 flex items-center gap-2">
+                      {featuredReview.countryCode && (
+                        <Image
+                          src={flagSrc(featuredReview.countryCode)}
+                          alt=""
+                          width={20}
+                          height={14}
+                          className="h-3.5 w-5 rounded-sm object-cover ring-1 ring-white/20"
+                          unoptimized
+                          onError={(e) => {
+                            e.currentTarget.style.display = 'none';
+                          }}
+                        />
+                      )}
+                      {featuredReview.country && <span className="text-xs text-zinc-500">{featuredReview.country}</span>}
+                    </div>
+                  )}
                 </div>
               </footer>
 

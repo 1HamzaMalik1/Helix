@@ -201,7 +201,26 @@ export const teamMembers = [
   }
 ];
 
-export const testimonials = [
+export type Testimonial = {
+  name: string;
+  country?: string;
+  countryCode?: string;
+  rating: number;
+  comment: string;
+  date?: string;
+};
+
+export const testimonials: Testimonial[] = [
+  {
+    name: "Verified client review",
+    rating: 5,
+    comment: "Hamza delivered an amazing game prototype! He was super open to changes, and everything he touched exceeded expectations with high polish and impressive speed. Thanks for putting so much effort into it!",
+  },
+  {
+    name: "Verified client review",
+    rating: 5,
+    comment: "Working with Hamza was a great experience. He is super professional, responsive, and easy to collaborate with throughout the whole process. We had several internal changes and revisions along the way, and he handled everything with patience, flexibility, and a great attitude. Would definitely work together again. 100% recommend.",
+  },
   {
     name: "nightowlalex",
     country: "United States",
