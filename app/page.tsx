@@ -66,9 +66,9 @@ export default function HomePage() {
       <Hero />
       <HomeConversionBand />
       <StudioProfiles />
+      <HomeServicesOverview />
       <GameShowcaseSection />
       <TrustProofSection />
-      <HomeServicesOverview />
       <Process />
       <Testimonials />
       <FounderProofSection />

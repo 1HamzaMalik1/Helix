@@ -7,6 +7,7 @@ export default function HomeServicesOverview() {
 
   return (
     <section
+      id="services"
       className="relative overflow-hidden border-t border-zinc-200 bg-zinc-950 py-16 text-white md:py-20"
       aria-labelledby="home-services-overview-heading"
     >
@@ -31,11 +32,11 @@ export default function HomeServicesOverview() {
               id="home-services-overview-heading"
               className="mt-3 text-3xl font-bold tracking-tight md:text-4xl lg:text-[2.75rem] lg:leading-tight"
             >
-              What we
-              <span className="text-[#F46530]"> build</span>
+              Services for products that need to
+              <span className="text-[#F46530]"> move forward.</span>
             </h2>
             <p className="mt-4 max-w-lg text-sm leading-relaxed text-zinc-400 md:text-base">
-              AI products, games, and web platforms — scoped clearly, delivered by senior engineers.
+              Choose the right starting point, then work with one accountable team from scope to launch.
             </p>
           </div>
           <Link

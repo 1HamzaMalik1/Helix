@@ -10,7 +10,9 @@ const profiles = [
 export default function StudioProfiles() {
   return (
     <section aria-label="HelixCore Studio profiles" className="border-y border-zinc-200 bg-white">
-      <ul className="mx-auto grid max-w-3xl grid-cols-3 items-center gap-3 px-4 py-6 sm:gap-8 sm:px-8 sm:py-8">
+      <div className="container mx-auto flex flex-col items-center gap-4 px-4 py-5 sm:flex-row sm:justify-between sm:px-8">
+        <p className="text-center text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-400 sm:text-left">Selected trust signals and published work</p>
+        <ul className="grid w-full max-w-xl grid-cols-3 items-center gap-3 sm:w-auto sm:gap-8">
         {profiles.map(({ label, href, logo, width, height, fit }) => (
           <li key={label} className="min-w-0">
             <a
@@ -22,7 +24,8 @@ export default function StudioProfiles() {
             </a>
           </li>
         ))}
-      </ul>
+        </ul>
+      </div>
     </section>
   );
 }

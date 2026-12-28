@@ -4,23 +4,23 @@ import { companyInfo } from '@/lib/constants';
 const proofPoints = [
   {
     icon: Gamepad2,
-    title: 'Real games, not demos',
-    copy: 'We build playable products with progression, monetization, analytics, and launch requirements in mind.',
+    title: 'Production-ready delivery',
+    copy: 'We build products with the architecture, testing, analytics, and launch requirements needed beyond the demo stage.',
   },
   {
     icon: Layers3,
-    title: 'Full-cycle ownership',
-    copy: 'Gameplay, UI, ads, store assets, and technical delivery stay connected under one team.',
+    title: 'One team across disciplines',
+    copy: 'Design, engineering, growth creatives, and technical delivery stay connected under one accountable team.',
   },
   {
     icon: BarChart3,
-    title: 'Built for growth',
-    copy: 'Creative hooks and product decisions are shaped around acquisition, retention, and measurable iteration.',
+    title: 'Built around outcomes',
+    copy: 'Product decisions are shaped around your users, launch goals, measurable iteration, and long-term maintainability.',
   },
   {
     icon: ShieldCheck,
-    title: 'Clear communication',
-    copy: 'Senior-led delivery, written milestones, and direct access to the people responsible for the outcome.',
+    title: 'Clear senior ownership',
+    copy: 'You get written milestones, regular demos, and direct access to the people responsible for the outcome.',
   },
 ];
 
@@ -31,8 +31,8 @@ export default function TrustProofSection() {
       <div className="container relative mx-auto px-4 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#F46530]">Why HelixCore</p>
-          <h2 id="trust-proof-heading" className="mt-3 text-3xl font-bold tracking-tight md:text-5xl">A studio built around shipping.</h2>
-          <p className="mt-5 text-base leading-relaxed text-zinc-400 md:text-lg">You get a senior-led partner that understands the creative, technical, and commercial sides of bringing an interactive product to market.</p>
+        <h2 id="trust-proof-heading" className="mt-3 text-3xl font-bold tracking-tight md:text-5xl">A product partner built around accountability.</h2>
+          <p className="mt-5 text-base leading-relaxed text-zinc-400 md:text-lg">You get a senior-led partner that understands the creative, technical, and commercial sides of bringing a digital product to market.</p>
         </div>
         <div className="mx-auto mt-12 grid max-w-6xl gap-4 md:grid-cols-2 lg:grid-cols-4">
           {proofPoints.map(({ icon: Icon, title, copy }) => (
