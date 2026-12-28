@@ -7,6 +7,7 @@ import { metaDescription } from "@/lib/seo-meta";
 import { twitterSummaryLarge } from "@/lib/share-metadata";
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -106,6 +107,7 @@ export default function RootLayout({
           <Navbar />
           <main className="flex-grow overflow-x-hidden">{children}</main>
           <Footer />
+          <FloatingWhatsApp />
         </div>
       </body>
     </html>
