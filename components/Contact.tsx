@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Mail, Phone, MapPin, Send, CheckCircle, Clock, Shield, Users, AlertCircle, ArrowUpRight } from 'lucide-react';
+import { Mail, Phone, MapPin, MessageCircle, Send, CheckCircle, Clock, Shield, Users, AlertCircle, ArrowUpRight } from 'lucide-react';
 import { companyInfo } from '@/lib/constants';
 
 const whyChooseUs = [
@@ -119,6 +119,7 @@ ${formData.message}
 
   const inputClass =
     'w-full rounded-xl border border-zinc-200 bg-white px-4 py-3.5 text-sm text-zinc-900 placeholder:text-zinc-400 transition focus:border-[#F46530] focus:outline-none focus:ring-2 focus:ring-[#F46530]/15';
+  const whatsappUrl = `https://wa.me/${companyInfo.phone.replace(/\D/g, '')}?text=${encodeURIComponent('Hi HelixCore, I would like to discuss a project.')}`;
 
   return (
     <section id="contact" className="relative overflow-hidden border-t border-zinc-200 bg-gradient-to-b from-white to-zinc-50 py-20 md:py-24">
@@ -130,7 +131,7 @@ ${formData.message}
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-zinc-500">Contact</p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-zinc-950 md:text-4xl">Start your project</h2>
             <p className="mt-4 text-sm text-zinc-600 md:text-base">
-              Share your goals and timeline — we respond within 1–2 business days with scope and next steps.
+              Tell us what you are building. We will reply within 24–48 hours with the recommended next step.
             </p>
           </header>
 
@@ -161,6 +162,23 @@ ${formData.message}
                   <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">Phone</p>
                   <p className="mt-1 text-sm font-semibold text-zinc-950">{companyInfo.phone}</p>
                 </div>
+              </a>
+
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex gap-4 rounded-2xl border border-emerald-200 bg-emerald-50/60 p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md"
+              >
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white transition group-hover:bg-emerald-700">
+                  <MessageCircle className="h-5 w-5" aria-hidden />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">WhatsApp</p>
+                  <p className="mt-1 text-sm font-semibold text-zinc-950">Message the studio</p>
+                  <p className="mt-0.5 text-xs text-zinc-600">For a faster project conversation</p>
+                </div>
+                <ArrowUpRight className="ml-auto h-4 w-4 shrink-0 text-emerald-500" aria-hidden />
               </a>
 
               <div className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm">
@@ -256,7 +274,7 @@ ${formData.message}
                       <div className="grid gap-5 sm:grid-cols-2">
                         <div>
                           <label htmlFor="contact-company" className="mb-2 block text-xs font-semibold uppercase tracking-wide text-zinc-600">
-                            Company
+                            Company <span className="font-normal normal-case tracking-normal text-zinc-400">(optional)</span>
                           </label>
                           <input
                             id="contact-company"
@@ -270,7 +288,7 @@ ${formData.message}
                         </div>
                         <div>
                           <label htmlFor="contact-budget" className="mb-2 block text-xs font-semibold uppercase tracking-wide text-zinc-600">
-                            Budget range
+                            Budget range <span className="font-normal normal-case tracking-normal text-zinc-400">(optional)</span>
                           </label>
                           <select
                             id="contact-budget"
@@ -302,14 +320,25 @@ ${formData.message}
                           className={inputClass}
                         >
                           <option value="">Select a service</option>
-                          <option value="Unity Game Development">Unity game development</option>
-                          <option value="HTML5/WebGL Games">HTML5 / WebGL games</option>
-                          <option value="AI in Games">AI in games</option>
-                          <option value="Playable Ads">Playable ads</option>
-                          <option value="Mobile App Development">Mobile app development</option>
-                          <option value="Full-Stack Web Development">Full-stack web development</option>
-                          <option value="Game Porting Services">Game porting</option>
-                          <option value="Technical Consulting">Technical consulting</option>
+                          <optgroup label="Game Development">
+                            <option value="Unity Game Development">Unity game development</option>
+                            <option value="Mobile and PC Games">Mobile and PC games</option>
+                            <option value="Game Porting Services">Game porting</option>
+                            <option value="Live Operations">Live operations</option>
+                          </optgroup>
+                          <optgroup label="Game Growth Creatives">
+                            <option value="Gameplay Trailers">Gameplay trailers</option>
+                            <option value="Video Ads">Video ads</option>
+                            <option value="Playable Ads">Playable ads</option>
+                            <option value="Store Listing Creatives">Store listing creatives</option>
+                            <option value="ASO Support">ASO support</option>
+                          </optgroup>
+                          <optgroup label="Product Development">
+                            <option value="AI Products">AI products</option>
+                            <option value="Web Applications">Web applications</option>
+                            <option value="Automation">Automation</option>
+                            <option value="E-commerce">E-commerce</option>
+                          </optgroup>
                           <option value="Other Services">Other</option>
                         </select>
                       </div>
@@ -351,11 +380,15 @@ ${formData.message}
                           </>
                         ) : (
                           <>
-                            Send inquiry
+                            Get a project plan
                             <Send className="h-4 w-4" aria-hidden />
                           </>
                         )}
                       </button>
+
+                      <p className="text-center text-xs leading-relaxed text-zinc-500">
+                        Tell us what you are building. We will reply within 24–48 hours with the recommended next step.
+                      </p>
 
                       <p className="text-center text-[11px] text-zinc-500">
                         By submitting, you agree we may contact you about this inquiry. Unsubscribe anytime.

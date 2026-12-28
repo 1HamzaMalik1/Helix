@@ -186,6 +186,42 @@ export const services: Service[] = [
     seoDescription:
       "Port games to iOS, Android, and console with control mapping and perf tuning. Store submission support from HelixCore Studio.",
     relatedSlugs: ["game-development", "unity-game-development", "html5-web-games"],
+  },
+  {
+    slug: "live-operations",
+    title: "Live Operations",
+    description: "Post-launch updates, events, optimization, and ongoing game support",
+    icon: "Cog",
+    features: ["Content updates", "Events & offers", "Performance monitoring", "Release support"],
+    longDescription: "Keep a live game healthy after launch with structured updates, event content, optimization, and release support. We help teams turn player feedback and product data into a practical live-operations cadence.",
+    seoTitle: "Live Operations Support for Mobile Games | HelixCore Studio",
+    seoDescription:
+      "Live operations support for mobile games: content updates, events, performance optimization, and release support from HelixCore Studio.",
+    relatedSlugs: ["game-development", "unity-game-development", "video-ads-development"],
+  },
+  {
+    slug: "store-listing-creatives",
+    title: "Store Listing Creatives",
+    description: "Gameplay-led screenshots, feature graphics, icons, and store videos",
+    icon: "Megaphone",
+    features: ["Gameplay screenshots", "Feature graphics", "Store videos", "Creative variants"],
+    longDescription: "Present your game clearly on Google Play and other storefronts with gameplay-led creative assets. We turn the strongest moments in your game into screenshots, feature graphics, icons, and store-ready video variants.",
+    seoTitle: "Game Store Listing Creatives | HelixCore Studio",
+    seoDescription:
+      "Game store listing creatives including gameplay screenshots, feature graphics, icons, and store videos designed to improve conversion.",
+    relatedSlugs: ["aso-support", "video-ads-development", "game-development"],
+  },
+  {
+    slug: "aso-support",
+    title: "ASO Support",
+    description: "Store positioning, keyword strategy, metadata, and conversion improvements",
+    icon: "Globe",
+    features: ["Keyword strategy", "Titles & descriptions", "Listing audits", "Experiment planning"],
+    longDescription: "Make your game easier to find and easier to choose. Our ASO support combines keyword positioning, store metadata, creative direction, and listing audits around the audience and gameplay hook you want to reach.",
+    seoTitle: "App Store Optimization for Mobile Games | HelixCore Studio",
+    seoDescription:
+      "App Store Optimization support for mobile games: keyword strategy, store metadata, listing audits, and conversion-focused creative direction.",
+    relatedSlugs: ["store-listing-creatives", "video-ads-development", "game-development"],
   }
 ];
 

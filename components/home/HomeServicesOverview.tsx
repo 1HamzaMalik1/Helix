@@ -51,13 +51,22 @@ export default function HomeServicesOverview() {
           {groups.map((group, index) => (
             <div
               key={group.title}
-              className="group/card relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.08] to-white/[0.02] p-6 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.8)] backdrop-blur-sm transition hover:border-[#F46530]/35 md:p-7"
+              className={`group/card relative flex flex-col overflow-hidden rounded-2xl border p-6 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.8)] backdrop-blur-sm transition hover:border-[#F46530]/50 md:p-7 ${
+                group.featured
+                  ? "border-[#F46530]/30 bg-gradient-to-b from-[#F46530]/[0.14] to-white/[0.03]"
+                  : "border-white/10 bg-gradient-to-b from-white/[0.08] to-white/[0.02]"
+              }`}
             >
               <div className="absolute right-5 top-5 font-mono text-4xl font-bold leading-none text-white/[0.06] transition group-hover/card:text-[#F46530]/15 md:text-5xl">
                 {String(index + 1).padStart(2, "0")}
               </div>
               <div className="mb-5 h-1 w-10 rounded-full bg-[#F46530]" />
               <h3 className="pr-16 text-lg font-bold text-white md:text-xl">{group.title}</h3>
+              {group.featured ? (
+                <span className="mt-3 inline-flex w-fit rounded-full border border-[#F46530]/30 bg-[#F46530]/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#ff9a70]">
+                  Core game offering
+                </span>
+              ) : null}
               <p className="mt-2 text-sm leading-relaxed text-zinc-400">{group.description}</p>
               <ul className="mt-6 flex flex-1 flex-col gap-4 border-t border-white/10 pt-5">
                 {group.items.map((item) => (

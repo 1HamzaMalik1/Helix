@@ -4,42 +4,40 @@ export type NavServiceGroup = {
   title: string;
   description: string;
   slugs: readonly string[];
+  featured?: boolean;
 };
 
 /** Groupings for mega menus, footer columns, and homepage service bands — edit slugs only; titles are display copy. */
 export const NAV_SERVICE_GROUPS: readonly NavServiceGroup[] = [
   {
-    title: "AI & automation",
-    description: "Agents, integrations, and intelligent workflows",
-    slugs: ["ai-development", "ai-agent-services", "automation-services"],
+    title: "Game Development",
+    description: "From a playable prototype to a launch-ready game and live operations",
+    slugs: ["unity-game-development", "game-development", "mobile-console-porting", "live-operations"],
+    featured: true,
   },
   {
-    title: "Games & interactive",
-    description: "Unity games, playable ads, video ads, and porting",
-    slugs: [
-      "game-development",
-      "unity-game-development",
-      "playable-ads-development",
-      "video-ads-development",
-      "html5-web-games",
-      "mobile-console-porting",
-    ],
+    title: "Game Growth Creatives",
+    description: "The trailers, ads, store assets, and ASO support that help games get discovered",
+    slugs: ["video-ads-development", "playable-ads-development", "store-listing-creatives", "aso-support"],
+    featured: true,
   },
   {
-    title: "Web & platforms",
-    description: "Full-stack products, ecommerce, and cloud-ready apps",
-    slugs: ["web-development", "full-stack-web-development", "ecommerce-development"],
+    title: "Product Development",
+    description: "AI products, web applications, automation, and ecommerce platforms",
+    slugs: ["ai-development", "web-development", "automation-services", "ecommerce-development"],
   },
 ] as const;
 
 export function getNavServiceGroups(): {
   title: string;
   description: string;
+  featured?: boolean;
   items: Service[];
 }[] {
   return NAV_SERVICE_GROUPS.map((group) => ({
     title: group.title,
     description: group.description,
+    featured: group.featured,
     items: group.slugs
       .map((slug) => services.find((s) => s.slug === slug))
       .filter((s): s is Service => Boolean(s)),

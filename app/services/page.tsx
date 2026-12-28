@@ -173,12 +173,19 @@ export default function ServicesPage() {
         {groups.map((group, gi) => (
           <section
             key={group.title}
-            className={`border-zinc-200/80 py-16 md:py-20 ${gi > 0 ? "border-t" : ""}`}
+            className={`${group.featured ? "bg-white py-20 md:py-24" : "bg-zinc-50/70 py-16 md:py-20"} border-zinc-200/80 ${gi > 0 ? "border-t" : ""}`}
             aria-labelledby={`service-group-${gi}`}
           >
             <div className="container mx-auto px-4 lg:px-8">
               <div className="mb-10 max-w-2xl md:mb-12">
-                <div className="mb-3 h-1 w-10 rounded-full bg-[#F46530]" />
+                <div className="mb-3 flex items-center gap-3">
+                  <div className="h-1 w-10 rounded-full bg-[#F46530]" />
+                  {group.featured ? (
+                    <span className="rounded-full border border-[#F46530]/25 bg-[#F46530]/[0.08] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#d94f20]">
+                      Core game offering
+                    </span>
+                  ) : null}
+                </div>
                 <h2 id={`service-group-${gi}`} className="text-2xl font-bold tracking-tight text-zinc-950 md:text-3xl">
                   {group.title}
                 </h2>

@@ -96,7 +96,7 @@ export default function BlogIndexPage() {
                 <span className="text-[#F46530]">modern web</span>
               </h1>
               <p className="mt-5 max-w-xl text-sm leading-relaxed text-zinc-400 md:text-base">
-                Practical articles for founders and product teams. Each post links to our{" "}
+                Practical decision guides for founders and product teams. Each post links to our{" "}
                 <Link href="/services" className="font-semibold text-[#F46530] underline decoration-[#F46530]/35 underline-offset-2 hover:decoration-[#F46530]">
                   services
                 </Link>{" "}
