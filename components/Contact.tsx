@@ -119,7 +119,7 @@ ${formData.message}
 
   const inputClass =
     'w-full rounded-xl border border-zinc-200 bg-white px-4 py-3.5 text-sm text-zinc-900 placeholder:text-zinc-400 transition focus:border-[#F46530] focus:outline-none focus:ring-2 focus:ring-[#F46530]/15';
-  const whatsappUrl = `https://wa.me/${companyInfo.phone.replace(/\D/g, '')}?text=${encodeURIComponent('Hi HelixCore, I would like to discuss a project.')}`;
+  const whatsappUrl = `https://wa.me/923201469571?text=${encodeURIComponent('I need a project plan')}`;
 
   return (
     <section id="contact" className="relative overflow-hidden border-t border-zinc-200 bg-gradient-to-b from-white to-zinc-50 py-20 md:py-24">
