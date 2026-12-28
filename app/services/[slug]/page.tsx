@@ -29,6 +29,7 @@ import { getServiceFaqs, ServiceDetailBody } from "@/components/services/detail/
 import SmashFestCaseStudy from "@/components/services/detail/SmashFestCaseStudy";
 import ServiceProof, { getServiceProof } from "@/components/services/detail/ServiceProof";
 import UnityGameMedia from "@/components/services/detail/UnityGameMedia";
+import UnityServiceLanding from "@/components/services/detail/UnityServiceLanding";
 
 const SERVICE_ICONS: Record<string, LucideIcon> = {
   Gamepad2,
@@ -171,14 +172,14 @@ export default async function ServicePage({ params }: ServicePageProps) {
               )}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-zinc-500">Service detail</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-zinc-500">{isUnity ? "Unity game development services" : "Service detail"}</p>
               <h1 id="service-hero-heading" className="mt-2 text-3xl font-bold tracking-tight md:text-4xl lg:text-[2.5rem] lg:leading-tight">
                 {heading}
               </h1>
               <p className="mt-5 max-w-3xl text-sm leading-relaxed text-zinc-400 md:text-base">{heroDescription}</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
-                  href={companyInfo.calendlyUrl}
+                  href={isUnity ? "#service-project-plan" : companyInfo.calendlyUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-xl bg-[#F46530] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-[#F46530]/20 transition hover:bg-[#e85e2d]"
@@ -235,13 +236,14 @@ export default async function ServicePage({ params }: ServicePageProps) {
         </div>
       </section>
 
+      {isUnity && <UnityServiceLanding />}
       {isUnity && <UnityGameMedia />}
-      {(slug === "unity-game-development" || slug === "game-development") && <SmashFestCaseStudy />}
-      {proof && <ServiceProof proof={proof} />}
+      {!isUnity && (slug === "unity-game-development" || slug === "game-development") && <SmashFestCaseStudy />}
+      {!isUnity && proof && <ServiceProof proof={proof} />}
 
       <div className="border-b border-zinc-200/80 bg-white py-16 md:py-20">
         <div className="container mx-auto max-w-6xl px-4 lg:px-8">
-          {slug !== "video-ads-development" && (
+          {slug !== "video-ads-development" && !isUnity && (
             <div className="max-w-4xl">
               <ServiceDetailBody slug={service.slug} />
             </div>
